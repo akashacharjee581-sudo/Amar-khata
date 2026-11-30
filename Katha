@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#070b14" />
+<title>আমার খাতা — @akash_m0dz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: rgba(16, 24, 43, 0.84);
+    --panel-2: rgba(11, 18, 34, 0.9);
+    --glass: rgba(16, 24, 43, 0.72);
+    --glass-line: rgba(148, 163, 184, 0.2);
+    --line: rgba(148, 163, 184, 0.16);
+    --ink: #f8fafc;
+    --dim: #94a3b8;
+    --main: #22d3ee;
+    --main-2: #3b82f6;
+    --main-ink: #04101c;
+    --plus: #34d399;
+    --minus: #fb7185;
+    --rad: 18px;
+  }
+
+  body.day {
+    --bg: #eef2f6;
+    --panel: rgba(255, 255, 255, 0.92);
+    --panel-2: #f5f7fa;
+    --glass: rgba(255, 255, 255, 0.75);
+    --glass-line: rgba(15, 23, 42, 0.14);
+    --line: rgba(15, 23, 42, 0.1);
+    --ink: #0f172a;
+    --dim: #526075;
+    --main: #0284c7;
+    --main-2: #2563eb;
+    --main-ink: #ffffff;
+    --plus: #15803d;
+    --minus: #e11d48;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Hind Siliguri', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--ink);
+    padding: 16px 12px 86px;
+    line-height: 1.5;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(85px);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.36;
+  }
+
+  .orb-1 {
+    width: 260px;
+    height: 260px;
+    background: var(--main);
+    top: -60px;
+    left: -60px;
+  }
+
+  .orb-2 {
+    width: 280px;
+    height: 280px;
+    background: #6366f1;
+    bottom: -80px;
+    right: -70px;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  /* রেজিস্টার কার্ড */
+  .register-card {
+    width: 100%;
+    max-width: 420px;
+    margin: 24px auto;
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-line);
+    border-radius: 26px;
+    padding: 26px 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--main);
+    background: rgba(34, 211, 238, 0.1);
+    border: 1px solid rgba(34, 211, 238, 0.25);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--main);
+    box-shadow: 0 0 10px var(--main);
+  }
+
+  .app-title {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--dim);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .form-group { margin-bottom: 15px; }
+
+  label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--dim);
+    margin-bottom: 6px;
+  }
+
+  .input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-icon {
+    position: absolute;
+    left: 14px;
+    color: var(--dim);
+    pointer-events: none;
+    display: flex;
+  }
+
+  input, select, button {
+    font-family: 'Hind Siliguri', sans-serif;
+    color: var(--ink);
+  }
+
+  .reg-input {
+    width: 100%;
+    padding: 12px 42px 12px 42px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    font-size: 15px;
+    outline: none;
+  }
+
+  .reg-input:focus {
+    border-color: var(--main);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+  }
+
+  .toggle-pass {
+    position: absolute;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: var(--dim);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .submit-btn {
+    width: 100%;
+    margin-top: 6px;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--main) 0%, var(--main-2) 100%);
+    color: var(--main-ink);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(34, 211, 238, 0.25);
+  }
+
+  .status-box {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    font-size: 13px;
+    display: none;
+  }
+  .status-box.error {
+    display: block;
+    background: rgba(251, 113, 133, 0.12);
+    border: 1px solid rgba(251, 113, 133, 0.35);
+    color: var(--minus);
+  }
+  .status-box.success {
+    display: block;
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: var(--plus);
+  }
+
+  /* উপরে গ্লাস কার্ড */
+  .glass-top {
+    background: var(--glass);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--glass-line);
+    border-radius: 20px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  }
+
+  .greet-line {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--main);
+    margin-bottom: 2px;
+  }
+
+  .fixed-name {
+    font-size: 20px;
+    font-weight: 700;
+    user-select: none;
+  }
+
+  .clock-row {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--glass-line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--dim);
+    flex-wrap: wrap;
+  }
+
+  .box {
+    background: var(--panel);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .box-head {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dim);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .top-profile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .p-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: var(--main);
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  .sky-switch {
+    display: inline-flex;
+    gap: 3px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    padding: 3px;
+    border-radius: 10px;
+  }
+
+  .sky-btn {
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    padding: 4px 7px;
+    border-radius: 7px;
+    cursor: pointer;
+    opacity: 0.5;
+  }
+
+  .sky-btn.active {
+    background: var(--panel);
+    opacity: 1;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 9px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--dim);
+  }
+
+  .row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .field { margin-bottom: 10px; }
+
+  input, select {
+    width: 100%;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 14px;
+    outline: none;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--main);
+  }
+
+  .saved-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    border-radius: 12px;
+    padding: 10px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-go {
+    background: linear-gradient(135deg, var(--main) 0%, var(--main-2) 100%);
+    color: var(--main-ink);
+    border: none;
+  }
+
+  .btn-rm {
+    background: rgba(251, 113, 133, 0.14);
+    border-color: rgba(251, 113, 133, 0.3);
+    color: var(--minus);
+  }
+
+  .money-box {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px;
+  }
+
+  .money-box .t { font-size: 11.5px; color: var(--dim); }
+  .money-box .n { font-size: 16px; font-weight: 700; margin-top: 2px; }
+  .plus { color: var(--plus); }
+  .minus { color: var(--minus); }
+  .main-c { color: var(--main); }
+
+  .cat-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .cat-pill {
+    font-size: 11.5px;
+    padding: 5px 9px;
+    border-radius: 9px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+  }
+
+  .feed { display: flex; flex-direction: column; gap: 8px; }
+
+  .entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+  }
+
+  .room { display: none; }
+  .room.active { display: block; }
+
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--glass-line);
+    padding: 6px 10px;
+  }
+
+  .bottom-inner {
+    max-width: 620px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .nav-box {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--dim);
+    padding: 7px 4px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .nav-box.active {
+    background: var(--panel-2);
+    border-color: var(--main);
+    color: var(--main);
+  }
+
+  .foot {
+    text-align: center;
+    font-size: 12px;
+    color: var(--dim);
+    padding: 14px 8px 18px;
+  }
+  .foot a { color: var(--main); text-decoration: none; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- শুরুতে রেজিস্টার স্ক্রিন -->
+  <div id="registerScreen" class="wrap" style="display:none;">
+    <main class="register-card">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        অ্যাকাউন্ট রেজিস্টার
+      </div>
+      <h1 class="app-title">আমার খাতা</h1>
+      <p class="subtitle">একবার রেজিস্টার করলে আপনার নাম ও হিসাব ফোনে সেভ থাকবে।</p>
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="regName">নাম</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <input type="text" id="regName" class="reg-input" placeholder="আপনার নাম লিখুন" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">জিমেইল</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+            <input type="email" id="regEmail" class="reg-input" placeholder="example@gmail.com" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regPass">পাসওয়ার্ড</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input type="password" id="regPass" class="reg-input" placeholder="পাসওয়ার্ড দিন" required />
+            <button type="button" class="toggle-pass" data-target="regPass" aria-label="পাসওয়ার্ড দেখুন">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regPass2">পাসওয়ার্ড আবার দিন</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <input type="password" id="regPass2" class="reg-input" placeholder="একই পাসওয়ার্ড আবার লিখুন" required />
+            <button type="button" class="toggle-pass" data-target="regPass2" aria-label="পাসওয়ার্ড দেখুন">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">রেজিস্টার করুন</button>
+        <div id="statusBox" class="status-box" role="alert"></div>
+      </form>
+    </main>
+  </div>
+
+  <!-- মূল অ্যাপ -->
+  <div id="appScreen" class="wrap" style="display:none;">
+
+    <div class="glass-top">
+      <div class="greet-line" id="greetText">শুভ সন্ধ্যা</div>
+      <div class="fixed-name" id="topNameFixed">Akash Acharjee</div>
+      <div class="clock-row">
+        <span id="dateDayText">সোমবার, ৩০ নভেম্বর ২০২৬</span>
+        <strong style="color:var(--ink);" id="liveClockText">০৬:৪২:০০ অপরাহ্ন</strong>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="top-profile">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="p-mark" id="markChar">A</div>
+          <div>
+            <div style="font-weight:700;font-size:15px;" id="showName">Akash Acharjee</div>
+            <div style="font-size:12px;color:var(--dim);" id="showEmailTg">akash@gmail.com • @akash_m0dz</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <div class="sky-switch">
+            <button type="button" class="sky-btn" id="bDay" onclick="pickSky('day')">☀️</button>
+            <button type="button" class="sky-btn active" id="bNight" onclick="pickSky('night')">🌙</button>
+          </div>
+          <span class="tag" id="lockStateTag">খোলা</span>
+          <button type="button" class="btn" style="padding:6px 10px;font-size:12px;" id="lockBtn" onclick="pressLock()">🔒 লক</button>
+        </div>
+      </div>
+
+      <div id="lockPanel" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);">
+        <div class="field" style="margin-bottom:8px;">
+          <label id="lockHintText">পাসওয়ার্ড দিন</label>
+          <input id="lockPassField" type="password" placeholder="পাসওয়ার্ড লিখুন" />
+        </div>
+        <button type="button" class="btn btn-go" style="width:100%;" id="lockSendBtn" onclick="sendLockPass()">ঠিক আছে</button>
+        <div id="lockNote" style="font-size:12px;color:var(--minus);margin-top:6px;"></div>
+      </div>
+    </div>
+
+    <div id="mainArea">
+
+      <div id="r-home" class="room active">
+        <div class="row-3">
+          <div class="money-box">
+            <div class="t">বেতন / আয়</div>
+            <div class="n plus" id="sumIn">৳০</div>
+          </div>
+          <div class="money-box">
+            <div class="t">মোট খরচ</div>
+            <div class="n minus" id="sumOut">৳০</div>
+          </div>
+          <div class="money-box">
+            <div class="t">হাতে আছে</div>
+            <div class="n main-c" id="sumLeft">৳০</div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-head"><span>নতুন হিসাব</span></div>
+          <div class="row-2 field">
+            <div>
+              <label>ধরন</label>
+              <select id="kindSel">
+                <option value="expense">খরচ</option>
+                <option value="income">বেতন / আয়</option>
+              </select>
+            </div>
+            <div>
+              <label>খাত (ক্লিক করে লিখুন)</label>
+              <input id="catInput" type="text" placeholder="যেমন: চা, বাজার, কিস্তি..." />
+            </div>
+          </div>
+
+          <div id="oldCustomChips" class="saved-chips"></div>
+
+          <div class="row-2 field">
+            <div>
+              <label>টাকা</label>
+              <input id="tkField" type="text" inputmode="decimal" placeholder="যেমন: ২০০" />
+            </div>
+            <div>
+              <label>নোট</label>
+              <input id="memoField" type="text" placeholder="নোট লিখুন..." />
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-go" style="width:100%;" id="saveBtn" onclick="saveItem()">খাতায় তুলুন</button>
+        </div>
+      </div>
+
+      <div id="r-hist" class="room">
+        <div class="box">
+          <div class="box-head">
+            <span>হিস্ট্রি</span>
+            <span class="tag" id="cntTag">০টা</span>
+          </div>
+
+          <div id="catTotals" class="cat-summary"></div>
+
+          <div class="row-3" style="margin-bottom:10px;">
+            <button type="button" class="btn active" id="fAll" onclick="pickFilter('all')">সব</button>
+            <button type="button" class="btn" id="fIn" onclick="pickFilter('income')">আয়</button>
+            <button type="button" class="btn" id="fOut" onclick="pickFilter('expense')">খরচ</button>
+          </div>
+
+          <div class="field">
+            <input id="findBox" type="text" placeholder="খাত বা নোট লিখে খুঁজুন..." oninput="draw()" />
+          </div>
+
+          <div id="logList" class="feed"></div>
+        </div>
+      </div>
+
+      <div id="r-set" class="room">
+        <div class="box">
+          <div class="box-head"><span>Telegram</span></div>
+          <div class="field">
+            <label>Telegram ইউজারনেম</label>
+            <input id="setTg" type="text" />
+          </div>
+          <button type="button" class="btn btn-go" style="width:100%;" onclick="saveTg()">Telegram সেভ</button>
+        </div>
+
+        <div class="box">
+          <div class="box-head"><span>লক পাসওয়ার্ড</span></div>
+          <div class="field">
+            <label>নতুন পাসওয়ার্ড</label>
+            <input id="setPass" type="password" placeholder="নতুন পাসওয়ার্ড দিন" />
+          </div>
+          <div class="row-2">
+            <button type="button" class="btn btn-go" onclick="savePass()">পাসওয়ার্ড সেভ</button>
+            <button type="button" class="btn btn-rm" onclick="dropPass()">পাসওয়ার্ড বাদ</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-head"><span>ব্যাকআপ</span></div>
+          <div class="row-2">
+            <button type="button" class="btn" onclick="exportFile()">⬇️ ফাইল নামান</button>
+            <button type="button" class="btn" onclick="document.getElementById('importPicker').click()">⬆️ ফাইল তুলুন</button>
+          </div>
+          <input id="importPicker" type="file" accept=".json,application/json" style="display:none;" onchange="importFile(event)" />
+        </div>
+      </div>
+
+    </div>
+
+    <div class="foot">
+      <div>© ২০২৬ <strong>আমার খাতা</strong> • সর্বস্বত্ব সংরক্ষিত</div>
+      <div>Telegram: <a href="https://t.me/akash_m0dz" target="_blank" rel="noopener">@akash_m0dz</a></div>
+    </div>
+  </div>
+
+  <div id="bottomBar" class="bottom-nav" style="display:none;">
+    <div class="bottom-inner">
+      <button type="button" class="nav-box active" data-r="r-home" onclick="goRoom(this)">
+        <span>🏠</span><span>হোম</span>
+      </button>
+      <button type="button" class="nav-box" data-r="r-hist" onclick="goRoom(this)">
+        <span>📋</span><span>হিস্ট্রি</span>
+      </button>
+      <button type="button" class="nav-box" data-r="r-set" onclick="goRoom(this)">
+        <span>⚙️</span><span>সেটিং</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.toggle-pass').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.dataset.target);
+        input.type = input.type === 'password' ? 'text' : 'password';
+      });
+    });
+
+    const STORE_ID = "amar_khata_neon_reg_v1";
+    const baseData = {
+      registered: false,
+      sky: "night",
+      profile: { name: "", email: "", tg: "@akash_m0dz", pass: "", locked: false, createdAt: "" },
+      customCats: [],
+      rows: []
+    };
+
+    let state = readState();
+    let filterMode = "all";
+    let editId = null;
+
+    function readState() {
+      try {
+        const p = JSON.parse(localStorage.getItem(STORE_ID));
+        if (!p) return structuredClone(baseData);
+        return {
+          registered: !!p.registered,
+          sky: p.sky === "day" ? "day" : "night",
+          profile: { ...baseData.profile, ...(p.profile || {}) },
+          customCats: Array.isArray(p.customCats) ? p.customCats : [],
+          rows: Array.isArray(p.rows) ? p.rows : []
+        };
+      } catch {
+        return structuredClone(baseData);
+      }
+    }
+
+    function writeState() {
+      localStorage.setItem(STORE_ID, JSON.stringify(state));
+      localStorage.setItem("amarKhataUser", JSON.stringify({
+        name: state.profile.name,
+        email: state.profile.email,
+        createdAt: state.profile.createdAt
+      }));
+    }
+
+    const form = document.getElementById("registerForm");
+    const statusBox = document.getElementById("statusBox");
+
+    function showStatus(type, message) {
+      statusBox.className = `status-box ${type}`;
+      statusBox.textContent = message;
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const password = document.getElementById("regPass").value;
+      const confirmPassword = document.getElementById("regPass2").value;
+
+      if (!name) return showStatus("error", "অনুগ্রহ করে আপনার নাম লিখুন।");
+      if (!email || !email.includes("@")) return showStatus("error", "সঠিক জিমেইল ঠিকানা লিখুন।");
+      if (password.length < 6) return showStatus("error", "পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে।");
+      if (password !== confirmPassword) return showStatus("error", "দুটি পাসওয়ার্ড এক হয়নি, আবার মিলিয়ে দেখুন।");
+
+      state.registered = true;
+      state.profile.name = name;
+      state.profile.email = email;
+      state.profile.pass = password;
+      state.profile.locked = false;
+      state.profile.createdAt = new Date().toISOString();
+      writeState();
+
+      showStatus("success", `${name}, আপনার অ্যাকাউন্ট সফলভাবে এই ফোনে সেভ হয়েছে!`);
+      setTimeout(() => {
+        syncScreens();
+        draw();
+      }, 450);
+    });
+
+    function syncScreens() {
+      const isReg = !!state.registered;
+      document.getElementById("registerScreen").style.display = isReg ? "none" : "block";
+      document.getElementById("appScreen").style.display = isReg ? "block" : "none";
+      document.getElementById("bottomBar").style.display = isReg ? "block" : "none";
+    }
+
+    function toBnDigits(str) {
+      const bn = "০১২৩৪৫৬৭৮৯";
+      return String(str).split("").map(ch => /\d/.test(ch) ? bn[Number(ch)] : ch).join("");
+    }
+
+    function updateClockAndGreeting() {
+      const now = new Date();
+      const h = now.getHours();
+
+      let greet = "শুভ সকাল";
+      if (h >= 12 && h < 16) greet = "শুভ দুপুর";
+      else if (h >= 16 && h < 18) greet = "শুভ বিকাল";
+      else if (h >= 18 && h < 20) greet = "শুভ সন্ধ্যা";
+      else if (h >= 20 || h < 5) greet = "শুভ রাত্রি";
+
+      document.getElementById("greetText").textContent = greet;
+
+      const days = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+      const months = [
+        "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+        "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+      ];
+      document.getElementById("dateDayText").textContent =
+        `${days[now.getDay()]}, ${toBnDigits(now.getDate())} ${months[now.getMonth()]} ${toBnDigits(now.getFullYear())}`;
+
+      document.getElementById("liveClockText").textContent =
+        now.toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+    }
+
+    function pickSky(mode) {
+      state.sky = mode === "day" ? "day" : "night";
+      writeState();
+      paintSky();
+    }
+
+    function paintSky() {
+      const isDay = state.sky === "day";
+      document.body.classList.toggle("day", isDay);
+      document.getElementById("bDay").classList.toggle("active", isDay);
+      document.getElementById("bNight").classList.toggle("active", !isDay);
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", isDay ? "#eef2f6" : "#070b14");
+    }
+
+    function goRoom(btn) {
+      document.querySelectorAll(".nav-box").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".room").forEach(r => r.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.r).classList.add("active");
+      draw();
+    }
+
+    function pickFilter(mode) {
+      filterMode = mode;
+      ["fAll", "fIn", "fOut"].forEach(id => document.getElementById(id).classList.remove("active"));
+      if (mode === "all") document.getElementById("fAll").classList.add("active");
+      if (mode === "income") document.getElementById("fIn").classList.add("active");
+      if (mode === "expense") document.getElementById("fOut").classList.add("active");
+      draw();
+    }
+
+    function drawChips() {
+      const box = document.getElementById("oldCustomChips");
+      box.innerHTML = state.customCats.length
+        ? state.customCats.map(c => `<button type="button" class="chip" onclick="useChip('${esc(c)}')">${esc(c)}</button>`).join("")
+        : "";
+    }
+
+    function useChip(name) {
+      document.getElementById("catInput").value = name;
+    }
+
+    function toNum(v) {
+      const bn = "০১২৩৪৫৬৭৮৯";
+      const s = String(v || "").split("").map(ch => bn.includes(ch) ? bn.indexOf(ch) : ch).join("").replace(/[^0-9.]/g, "");
+      const n = parseFloat(s);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function toTk(n) {
+      return "৳" + toBnDigits(Math.round(Number(n) || 0).toLocaleString("en-IN"));
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function pressLock() {
+      const panel = document.getElementById("lockPanel");
+      const hint = document.getElementById("lockHintText");
+      const btn = document.getElementById("lockSendBtn");
+      document.getElementById("lockNote").textContent = "";
+      document.getElementById("lockPassField").value = "";
+
+      if (!state.profile.locked) {
+        if (!state.profile.pass) {
+          panel.style.display = "block";
+          hint.textContent = "লক করতে একটা পাসওয়ার্ড সেট করুন";
+          btn.dataset.act = "set";
+        } else {
+          state.profile.locked = true;
+          writeState();
+          panel.style.display = "none";
+          draw();
+        }
+      } else {
+        panel.style.display = "block";
+        hint.textContent = "খুলতে পাসওয়ার্ড দিন";
+        btn.dataset.act = "unlock";
+      }
+    }
+
+    function sendLockPass() {
+      const act = document.getElementById("lockSendBtn").dataset.act;
+      const val = document.getElementById("lockPassField").value;
+      const note = document.getElementById("lockNote");
+
+      if (act === "set") {
+        if (!val) { note.textContent = "পাসওয়ার্ড লিখুন।"; return; }
+        state.profile.pass = val;
+        state.profile.locked = true;
+        writeState();
+        document.getElementById("lockPanel").style.display = "none";
+        draw();
+      } else {
+        if (val === state.profile.pass) {
+          state.profile.locked = false;
+          writeState();
+          document.getElementById("lockPanel").style.display = "none";
+          draw();
+        } else {
+          note.textContent = "পাসওয়ার্ড মেলেনি।";
+        }
+      }
+    }
+
+    function savePass() {
+      const p = document.getElementById("setPass").value;
+      if (!p) { alert("নতুন পাসওয়ার্ড লিখুন।"); return; }
+      if (state.profile.pass) {
+        const old = prompt("আগের পাসওয়ার্ড লিখুন:");
+        if (old !== state.profile.pass) { alert("আগের পাসওয়ার্ড ঠিক নয়।"); return; }
+      }
+      state.profile.pass = p;
+      writeState();
+      document.getElementById("setPass").value = "";
+      alert("পাসওয়ার্ড সেভ হয়েছে।");
+    }
+
+    function dropPass() {
+      if (!state.profile.pass) { alert("পাসওয়ার্ড দেওয়া নেই।"); return; }
+      const old = prompt("বর্তমান পাসওয়ার্ড লিখুন:");
+      if (old !== state.profile.pass) { alert("পাসওয়ার্ড ঠিক নয়।"); return; }
+      state.profile.pass = "";
+      state.profile.locked = false;
+      writeState();
+      draw();
+      alert("পাসওয়ার্ড বাদ দেওয়া হয়েছে।");
+    }
+
+    function saveTg() {
+      let tg = document.getElementById("setTg").value.trim() || "@akash_m0dz";
+      if (!tg.startsWith("@")) tg = "@" + tg;
+      state.profile.tg = tg;
+      writeState();
+      draw();
+      alert("Telegram সেভ হয়েছে।");
+    }
+
+    function saveItem() {
+      const kind = document.getElementById("kindSel").value;
+      const cat = document.getElementById("catInput").value.trim();
+      if (!cat) { alert("খাতের নাম লিখুন।"); return; }
+
+      if (!state.customCats.includes(cat)) {
+        state.customCats.unshift(cat);
+        state.customCats = state.customCats.slice(0, 12);
+      }
+
+      const amt = toNum(document.getElementById("tkField").value);
+      const memo = document.getElementById("memoField").value.trim();
+      if (amt <= 0) { alert("টাকার অঙ্ক দিন।"); return; }
+
+      if (editId) {
+        state.rows = state.rows.map(r => r.id === editId ? { ...r, kind, cat, amt, memo } : r);
+        editId = null;
+        document.getElementById("saveBtn").textContent = "খাতায় তুলুন";
+      } else {
+        state.rows.unshift({
+          id: String(Date.now()),
+          kind,
+          cat,
+          amt,
+          memo,
+          date: new Date().toISOString().slice(0, 10)
+        });
+      }
+
+      writeState();
+      document.getElementById("catInput").value = "";
+      document.getElementById("tkField").value = "";
+      document.getElementById("memoField").value = "";
+      draw();
+    }
+
+    function editItem(id) {
+      const target = state.rows.find(r => r.id === id);
+      if (!target) return;
+      editId = id;
+      document.getElementById("kindSel").value = target.kind;
+      document.getElementById("catInput").value = target.cat || "";
+      document.getElementById("tkField").value = String(target.amt);
+      document.getElementById("memoField").value = target.memo || "";
+      document.getElementById("saveBtn").textContent = "আপডেট করুন";
+      goRoom(document.querySelector('.nav-box[data-r="r-home"]'));
+    }
+
+    function delItem(id) {
+      if (editId === id) {
+        editId = null;
+        document.getElementById("saveBtn").textContent = "খাতায় তুলুন";
+      }
+      state.rows = state.rows.filter(r => r.id !== id);
+      writeState();
+      draw();
+    }
+
+    function exportFile() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `khata_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    }
+
+    function importFile(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed.rows)) {
+            state = {
+              registered: true,
+              sky: parsed.sky === "day" ? "day" : "night",
+              profile: { ...state.profile, ...(parsed.profile || {}) },
+              customCats: Array.isArray(parsed.customCats) ? parsed.customCats : state.customCats,
+              rows: parsed.rows
+            };
+            writeState();
+            paintSky();
+            syncScreens();
+            draw();
+            alert("ব্যাকআপ ফাইল উঠে গেছে।");
+          } else {
+            alert("সঠিক ব্যাকআপ ফাইল নয়।");
+          }
+        } catch {
+          alert("ফাইল পড়া যায়নি।");
+        }
+        ev.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    function draw() {
+      const nm = state.profile.name || "ব্যবহারকারী";
+      document.getElementById("topNameFixed").textContent = nm;
+      document.getElementById("showName").textContent = nm;
+      document.getElementById("showEmailTg").textContent = `${state.profile.email || ""} • ${state.profile.tg}`;
+      document.getElementById("markChar").textContent = nm.charAt(0).toUpperCase();
+      document.getElementById("setTg").value = state.profile.tg;
+      drawChips();
+
+      const locked = !!state.profile.locked;
+      document.getElementById("lockStateTag").textContent = locked ? "লক" : "খোলা";
+      document.getElementById("lockBtn").textContent = locked ? "🔓 খুলুন" : "🔒 লক";
+      document.getElementById("mainArea").style.display = locked ? "none" : "block";
+      if (locked) {
+        document.getElementById("lockPanel").style.display = "block";
+        document.getElementById("lockHintText").textContent = "খুলতে পাসওয়ার্ড দিন";
+        document.getElementById("lockSendBtn").dataset.act = "unlock";
+      }
+
+      const inc = state.rows.filter(r => r.kind === "income").reduce((s, r) => s + r.amt, 0);
+      const exp = state.rows.filter(r => r.kind === "expense").reduce((s, r) => s + r.amt, 0);
+      document.getElementById("sumIn").textContent = toTk(inc);
+      document.getElementById("sumOut").textContent = toTk(exp);
+      document.getElementById("sumLeft").textContent = toTk(inc - exp);
+
+      const catMap = {};
+      state.rows.filter(r => r.kind === "expense").forEach(r => {
+        catMap[r.cat] = (catMap[r.cat] || 0) + r.amt;
+      });
+      const catEntries = Object.entries(catMap);
+      document.getElementById("catTotals").innerHTML = catEntries.length
+        ? catEntries.map(([k, v]) => `<div class="cat-pill"><strong>${esc(k)}:</strong> ${toTk(v)}</div>`).join("")
+        : "";
+
+      const q = (document.getElementById("findBox")?.value || "").trim().toLowerCase();
+      const list = state.rows.filter(r => {
+        if (filterMode !== "all" && r.kind !== filterMode) return false;
+        if (q) {
+          const hay = `${r.cat} ${r.memo} ${r.amt} ${r.date}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("cntTag").textContent = `${toBnDigits(list.length)}টা`;
+
+      const feed = document.getElementById("logList");
+      feed.innerHTML = list.length ? list.map(r => `
+        <div class="entry">
+          <div>
+            <div style="font-weight:700;font-size:14px;">${esc(r.cat)} <span style="font-size:11px;color:var(--dim);font-weight:400;">• ${r.kind === "expense" ? "খরচ" : "আয়"} • ${toBnDigits(r.date)}</span></div>
+            <div style="font-size:12px;color:var(--dim);">${r.memo ? esc(r.memo) : "নোট নেই"}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:700;font-size:14px;color:${r.kind === "expense" ? "var(--minus)" : "var(--plus)"};">${r.kind === "expense" ? "-" : "+"}${toTk(r.amt)}</div>
+            <div style="display:flex;gap:4px;justify-content:flex-end;margin-top:4px;">
+              <button type="button" class="btn" style="padding:3px 8px;font-size:11px;" onclick="editItem('${r.id}')">এডিট</button>
+              <button type="button" class="btn btn-rm" style="padding:3px 8px;font-size:11px;" onclick="delItem('${r.id}')">কাটুন</button>
+            </div>
+          </div>
+        </div>
+      `).join("") : `<div style="text-align:center;color:var(--dim);padding:14px;font-size:13px;">এখনো কোনো হিসাব নেই।</div>`;
+    }
+
+    paintSky();
+    syncScreens();
+    updateClockAndGreeting();
+    setInterval(updateClockAndGreeting, 1000);
+    draw();
+  </script>
+</body>
+</html>
